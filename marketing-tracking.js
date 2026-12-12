@@ -1,6 +1,6 @@
 /*
  * Ortho Gold Meta Pixel events.
- * Pixel is intentionally inactive until a valid Pixel ID is added to marketing-config.js.
+ * Uses the Pixel ID configured in marketing-config.js. Avoid sending customer or health details.
  */
 (function () {
   var pixelId = String(window.ORTHOGOLD_META_PIXEL_ID || "").trim();
