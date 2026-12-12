@@ -4,7 +4,7 @@
  */
 (function () {
   var pixelId = String(window.ORTHOGOLD_META_PIXEL_ID || "").trim();
-  var validId = /^\\d{6,20}$/.test(pixelId);
+  var validId = /^\d{6,20}$/.test(pixelId);
   var ready = false;
 
   if (validId) {
@@ -26,8 +26,8 @@
     track: function (eventName, params) {
       if (!ready || typeof window.fbq !== 'function') return false;
 
-      // Contact is being suppressed by Meta for this dataset. Send a clearly
-      // named custom interaction event instead of the restricted standard event.
+      // Meta suppressed the standard Contact event for this dataset.
+      // Use a custom interaction event instead; do not send customer or health data.
       if (eventName === 'Contact') {
         window.fbq('trackCustom', 'ContactClick', params || {});
       } else if (eventName === 'OutboundClick') {
