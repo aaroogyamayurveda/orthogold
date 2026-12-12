@@ -32,7 +32,8 @@
         Contact: 'ContactClick',
         OutboundClick: 'OutboundClick',
         InitiateCheckout: 'OGCheckoutStart',
-        Lead: 'OGLead'
+        Lead: 'OGLead',
+        Purchase: 'OGPurchase'
       };
       if (customEvents[eventName]) {
         window.fbq('trackCustom', customEvents[eventName], params || {});
