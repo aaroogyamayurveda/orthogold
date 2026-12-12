@@ -33,6 +33,22 @@ footer{background:#102f20;color:#dce8df;padding:45px 0 85px}.foot{display:grid;g
 .inquiry-status.error{color:#a52828}
 .inquiry-privacy{font-size:11px;color:var(--m);margin:0}
 .inquiry-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+
+.checkout-dialog{width:min(560px,calc(100% - 24px));max-width:560px;border:1px solid var(--b);border-radius:24px;padding:0;color:var(--t);box-shadow:0 24px 80px #0005}
+.checkout-dialog::backdrop{background:rgba(10,25,16,.62);backdrop-filter:blur(3px)}
+.checkout-panel{padding:25px}
+.checkout-total{display:flex;justify-content:space-between;align-items:center;background:var(--l);border-radius:14px;padding:13px 15px;margin:14px 0 18px;color:var(--g);font-weight:900}
+.checkout-form{display:grid;gap:12px}
+.checkout-form input,.checkout-form textarea{width:100%;border:1px solid #d9dfd8;border-radius:11px;padding:12px 13px;font:inherit;font-size:15px;background:#fff;color:var(--t)}
+.checkout-form textarea{min-height:76px;resize:vertical}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.payment-choice{border:1px solid var(--b);border-radius:12px;padding:11px;font-size:13px;font-weight:800}
+.payment-choice.disabled{opacity:.55;background:#f5f5f5}
+.checkout-status{font-size:13px;min-height:20px;margin:0;color:var(--g);font-weight:700}
+.checkout-status.error{color:#a52828}
+.checkout-note{font-size:11px;color:var(--m);margin:0}
+@media(max-width:560px){.checkout-panel{padding:18px}.checkout-grid{grid-template-columns:1fr}}
+
 .mobile{display:none}
 @media(max-width:900px){nav{display:none}.hero-grid,.grid2{grid-template-columns:1fr}.hero-visual{order:-1}.trust{grid-template-columns:1fr 1fr}.cta{padding:34px 25px;flex-direction:column;align-items:flex-start}.foot{grid-template-columns:1fr}.mobile{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-top:1px solid var(--b);padding:9px 11px;gap:8px}.mobile a{flex:1}body{padding-bottom:64px}}
 @media(max-width:560px){.hero{padding-top:45px}.hero h1{font-size:43px}.p-img{height:320px}.brand b{font-size:19px}.brand img{width:50px;height:50px}section{padding:60px 0}.cta h2{font-size:32px}}
@@ -41,11 +57,12 @@ footer{background:#102f20;color:#dce8df;padding:45px 0 85px}.foot{display:grid;g
 <div class="top">🌿 आयुर्वेदिक जोड़ों की देखभाल • ऑयल + कैप्सूल • WhatsApp सहायता</div>
 <header><div class="container nav"><a class="brand" href="#home"><img src="ortho-gold-logo-circle.png" alt="Ortho Gold logo"><div><b>Ortho Gold</b><small>Ayurvedic Joint Care</small></div></a><nav><a href="#products">उत्पाद</a><a href="#benefits">फायदे</a><a href="#ingredients">सामग्री</a><a href="#faq">सवाल-जवाब</a><a class="btn green" target="_blank" rel="noopener" href="https://wa.me/919171014143?text=Namaste%2C%20mujhe%20Ortho%20Gold%20ke%20baare%20mein%20jankari%20chahiye.">💬 WhatsApp Us</a></nav></div></header>
 <main id="home">
-<section class="hero"><div class="container hero-grid"><div><div class="eyebrow">Aaroogyam Ayurveda Presents</div><h1>जोड़ों की देखभाल, आपकी <span>रोज़मर्रा की ज़िंदगी के लिए।</span></h1><p>Ortho Gold में दो आसान विकल्प हैं — <strong>Joint Care Oil</strong> बाहरी मालिश के लिए और <strong>Joint Care Capsules</strong> दैनिक उपयोग के लिए। सरल जानकारी, आयुर्वेदिक फ़ॉर्मूला और आसान WhatsApp सहायता।</p><div class="actions"><a href="#products" class="btn gold">Ortho Gold देखें</a><a target="_blank" rel="noopener" href="https://wa.me/919171014143?text=Namaste%2C%20mujhe%20Ortho%20Gold%20Oil%20aur%20Capsules%20ke%20baare%20mein%20jankari%20chahiye." class="btn green">💬 WhatsApp पर पूछें</a></div><div class="points"><span>✓ Oil 120 ml</span><span>✓ Capsules 60</span><span>✓ Ayurvedic range</span></div></div><div class="visual"><img src="ortho-gold-product-banner.png" alt="Ortho Gold Oil and Capsules"><div class="badge">Oil + Capsules<br><small>Complete Ortho Gold Range</small></div></div></div></section>
+<section class="hero"><div class="container hero-grid"><div><div class="eyebrow">Aaroogyam Ayurveda Presents</div><h1>जोड़ों की देखभाल, आपकी <span>रोज़मर्रा की ज़िंदगी के लिए।</span></h1><p>Ortho Gold में दो आसान विकल्प हैं — <strong>Joint Care Oil</strong> बाहरी मालिश के लिए और <strong>Joint Care Capsules</strong> दैनिक उपयोग के लिए। सरल जानकारी, आयुर्वेदिक फ़ॉर्मूला और आसान WhatsApp सहायता।</p><div class="actions"><a href="#products" class="btn gold">Ortho Gold देखें</a><button type="button" class="btn green" data-open-checkout>🛒 Buy Complete Pack – ₹1,999</button><a href="tel:+919171014143" class="btn outline" data-track="contact">📞 Call Now</a><a target="_blank" rel="noopener" href="https://wa.me/919171014143?text=Namaste%2C%20mujhe%20Ortho%20Gold%20Oil%20aur%20Capsules%20ke%20baare%20mein%20jankari%20chahiye." class="btn green" data-track="contact">💬 WhatsApp पर पूछें</a></div><div class="points"><span>✓ Oil 120 ml</span><span>✓ Capsules 60</span><span>✓ Ayurvedic range</span></div></div><div class="visual"><img src="ortho-gold-product-banner.png" alt="Ortho Gold Oil and Capsules"><div class="badge">Oil + Capsules<br><small>Complete Ortho Gold Range</small></div></div></div></section>
 <section id="products"><div class="container"><div class="head"><div class="kicker">Choose Your Format</div><h2>Ortho Gold — Oil & Capsules</h2><p>आप अपनी आवश्यकता के अनुसार Oil, Capsules या दोनों के बारे में जानकारी ले सकते हैं। ऑर्डर और उत्पाद संबंधी जानकारी के लिए WhatsApp करें।</p></div><div class="grid2">
-<article class="card p-card"><div class="p-img"><img src="ortho-gold-oil.jpg" alt="Ortho Gold Oil 120 ml"></div><div class="p-body"><div class="pack">120 ML • EXTERNAL USE</div><h3>Ortho Gold Oil</h3><p>जोड़ों और मांसपेशियों की देखभाल के लिए बाहरी उपयोग का ऑयल। प्रभावित स्थान पर हल्की मालिश के लिए बनाया गया है।</p><div class="benefits"><div class="benefit"><span class="check">✓</span><span>जोड़ों और मांसपेशियों के दर्द में राहत देने में सहायक</span></div><div class="benefit"><span class="check">✓</span><span>सूजन और जोड़ों की सूजन में राहत देने में सहायक</span></div><div class="benefit"><span class="check">✓</span><span>जकड़न और तनाव कम करने में सहायक</span></div><div class="benefit"><span class="check">✓</span><span>लेबल के अनुसार हड्डियों और मांसपेशियों की देखभाल में सहायक</span></div></div><p><strong>उपयोग विधि:</strong> प्रभावित स्थान पर थोड़ी मात्रा लगाकर धीरे-धीरे मालिश करें। लेबल के अनुसार दिन में 2–3 बार या आयुर्वेदिक चिकित्सक की सलाह के अनुसार उपयोग करें।</p><div class="buttons"><a target="_blank" rel="noopener" href="https://wa.me/919171014143?text=Namaste%2C%20mujhe%20Ortho%20Gold%20Oil%20120%20ml%20order%20karna%20hai." class="btn green">💬 WhatsApp Order</a><a href="#faq" class="btn outline">और जानकारी</a></div></div></article>
-<article class="card p-card"><div class="p-img"><img src="ortho-gold-capsules.jpg" alt="Ortho Gold Capsules 60"></div><div class="p-body"><div class="pack">60 CAPSULES • DAILY USE</div><h3>Ortho Gold Capsules</h3><p>यह एक बहु-जड़ी-बूटी आधारित आयुर्वेदिक फ़ॉर्मूला है। उत्पाद के लेबल के अनुसार यह जोड़ों की देखभाल, दर्द और सूजन कम करने तथा गतिशीलता में सहायता के लिए है।</p><div class="benefits"><div class="benefit"><span class="check">✓</span><span>जोड़ों की देखभाल में सहायक</span></div><div class="benefit"><span class="check">✓</span><span>दर्द और सूजन कम करने में सहायक</span></div><div class="benefit"><span class="check">✓</span><span>बेहतर गतिशीलता में सहायक</span></div><div class="benefit"><span class="check">✓</span><span>बहु-जड़ी-बूटी आधारित फ़ॉर्मूला</span></div></div><p><strong>Directions:</strong> Take 1–2 capsules twice a day.</p><div class="buttons"><a target="_blank" rel="noopener" href="https://wa.me/919171014143?text=Namaste%2C%20mujhe%20Ortho%20Gold%20Capsules%20order%20karna%20hai." class="btn green">💬 WhatsApp Order</a><a href="#ingredients" class="btn outline">सामग्री</a></div></div></article>
+<article class="card p-card"><div class="p-img"><img src="ortho-gold-oil.jpg" alt="Ortho Gold Oil 120 ml"></div><div class="p-body"><div class="pack">120 ML • EXTERNAL USE</div><h3>Ortho Gold Oil</h3><p>जोड़ों और मांसपेशियों की देखभाल के लिए बाहरी उपयोग का ऑयल। प्रभावित स्थान पर हल्की मालिश के लिए बनाया गया है।</p><div class="benefits"><div class="benefit"><span class="check">✓</span><span>जोड़ों और मांसपेशियों के दर्द में राहत देने में सहायक</span></div><div class="benefit"><span class="check">✓</span><span>सूजन और जोड़ों की सूजन में राहत देने में सहायक</span></div><div class="benefit"><span class="check">✓</span><span>जकड़न और तनाव कम करने में सहायक</span></div><div class="benefit"><span class="check">✓</span><span>लेबल के अनुसार हड्डियों और मांसपेशियों की देखभाल में सहायक</span></div></div><p><strong>उपयोग विधि:</strong> प्रभावित स्थान पर थोड़ी मात्रा लगाकर धीरे-धीरे मालिश करें। लेबल के अनुसार दिन में 2–3 बार या आयुर्वेदिक चिकित्सक की सलाह के अनुसार उपयोग करें।</p><div class="buttons"><button type="button" class="btn gold" data-open-checkout>Complete Pack COD – ₹1,999</button><a target="_blank" rel="noopener" href="https://wa.me/919171014143?text=Namaste%2C%20mujhe%20Ortho%20Gold%20Oil%20120%20ml%20order%20karna%20hai." class="btn green" data-track="contact">💬 WhatsApp Order</a><a href="https://amzn.in/d/010XoIKu" target="_blank" rel="noopener" class="btn outline" data-track="marketplace">Buy on Amazon</a><a href="#faq" class="btn outline">और जानकारी</a></div></div></article>
+<article class="card p-card"><div class="p-img"><img src="ortho-gold-capsules.jpg" alt="Ortho Gold Capsules 60"></div><div class="p-body"><div class="pack">60 CAPSULES • DAILY USE</div><h3>Ortho Gold Capsules</h3><p>यह एक बहु-जड़ी-बूटी आधारित आयुर्वेदिक फ़ॉर्मूला है। उत्पाद के लेबल के अनुसार यह जोड़ों की देखभाल, दर्द और सूजन कम करने तथा गतिशीलता में सहायता के लिए है।</p><div class="benefits"><div class="benefit"><span class="check">✓</span><span>जोड़ों की देखभाल में सहायक</span></div><div class="benefit"><span class="check">✓</span><span>दर्द और सूजन कम करने में सहायक</span></div><div class="benefit"><span class="check">✓</span><span>बेहतर गतिशीलता में सहायक</span></div><div class="benefit"><span class="check">✓</span><span>बहु-जड़ी-बूटी आधारित फ़ॉर्मूला</span></div></div><p><strong>Directions:</strong> Take 1–2 capsules twice a day.</p><div class="buttons"><button type="button" class="btn gold" data-open-checkout>Complete Pack COD – ₹1,999</button><a target="_blank" rel="noopener" href="https://wa.me/919171014143?text=Namaste%2C%20mujhe%20Ortho%20Gold%20Capsules%20order%20karna%20hai." class="btn green" data-track="contact">💬 WhatsApp Order</a><a href="https://amzn.in/d/010XoIKu" target="_blank" rel="noopener" class="btn outline" data-track="marketplace">Buy on Amazon</a><a href="#ingredients" class="btn outline">सामग्री</a></div></div></article>
 </div></div></section>
+<section id="marketplaces" class="cream"><div class="container"><div class="head"><div class="kicker">Available Online</div><h2>अपनी पसंद के प्लेटफ़ॉर्म से खरीदें</h2><p>Amazon पर Ortho Gold उपलब्ध है। Flipkart का लिंक मिलते ही यहाँ जोड़ देंगे।</p></div><div class="actions" style="justify-content:center"><a class="btn gold" href="https://amzn.in/d/010XoIKu" target="_blank" rel="noopener" data-track="marketplace">Buy on Amazon</a><a class="btn outline" href="#marketplaces" aria-disabled="true" onclick="return false" style="opacity:.65;cursor:not-allowed">Flipkart – Link Coming Soon</a></div></div></section>
 <section id="benefits" class="cream"><div class="container"><div class="head"><div class="kicker">Why Ortho Gold</div><h2>सरल। स्पष्ट। आयुर्वेदिक।</h2><p>ग्राहक को उत्पाद समझने के लिए अनावश्यक जटिलता नहीं — स्पष्ट जानकारी, लेबल के अनुसार विवरण और आसान WhatsApp सहायता।</p></div><div class="trust"><div><div>🌿</div><strong>Ayurvedic Range</strong><span>Herbal formulation based product range</span></div><div><div>🧴</div><strong>Oil 120 ml</strong><span>बाहरी मालिश के लिए</span></div><div><div>💊</div><strong>60 Capsules</strong><span>दैनिक उपयोग का विकल्प</span></div><div><div>💬</div><strong>WhatsApp Support</strong><span>ऑर्डर से पहले पूछें</span></div></div></div></section>
 <section id="ingredients"><div class="container"><div class="head"><div class="kicker">Capsules</div><h2>मुख्य सामग्री</h2><p>Ortho Gold Capsules के लेबल के अनुसार प्रमुख सामग्री:</p></div><div class="info" style="max-width:900px;margin:auto"><div class="ingredients"><span class="pill">Shallaki</span><span class="pill">Ashwagandha</span><span class="pill">Nirgundi</span><span class="pill">Rasna</span><span class="pill">Haridra</span><span class="pill">Saunth</span><span class="pill">Satavari</span><span class="pill">Suddh Guggul</span><span class="pill">Hadjod</span></div><p style="color:var(--m);font-size:13px;margin-top:22px">इसके अलावा उत्पाद के लेबल पर दी गई अन्य सामग्री भी इसमें शामिल है।</p></div></div></section>
 <section class="cream"><div class="container"><div class="grid2"><div class="info"><div class="kicker">Oil</div><h3>कैसे उपयोग करें?</h3><p><strong>1.</strong> प्रभावित स्थान पर थोड़ी मात्रा लगाएँ।</p><p><strong>2.</strong> धीरे-धीरे मालिश करें।</p><p><strong>3.</strong> लेबल के अनुसार दिन में 2–3 बार उपयोग करें या आयुर्वेदिक चिकित्सक की सलाह लें।</p><p style="font-size:12px;color:var(--m)"><strong>सावधानी:</strong> केवल बाहरी उपयोग के लिए। कटे, घायल या क्षतिग्रस्त त्वचा पर न लगाएँ।</p></div><div class="info"><div class="kicker">Capsules</div><h3>सरल उपयोग विधि</h3><p style="font-size:19px;color:var(--g);font-weight:800">Take 1–2 capsules twice a day.</p><p style="color:var(--m);font-size:14px">निर्धारित मात्रा से अधिक न लें। यदि आप गर्भवती हैं, कोई दवा ले रहे हैं या किसी स्वास्थ्य समस्या से ग्रस्त हैं, तो योग्य स्वास्थ्य विशेषज्ञ से सलाह लें।</p><a target="_blank" rel="noopener" href="https://wa.me/919171014143?text=Namaste%2C%20Ortho%20Gold%20Capsules%20ki%20dosage%20aur%20product%20details%20ke%20baare%20mein%20janna%20hai." class="btn green">💬 WhatsApp पर पूछें</a></div></div></div></section>
@@ -53,8 +70,31 @@ footer{background:#102f20;color:#dce8df;padding:45px 0 85px}.foot{display:grid;g
 <section id="faq" class="cream"><div class="container"><div class="head"><div class="kicker">FAQ</div><h2>अक्सर पूछे जाने वाले सवाल</h2><p>सामान्य सवाल — आसान जवाब।</p></div><div class="faq"><details><summary>Ortho Gold में कौन-कौन से उत्पाद हैं?</summary><p>Ortho Gold रेंज में 120 ml Oil और 60 Capsules उपलब्ध हैं।</p></details><details><summary>Oil और Capsules में क्या अंतर है?</summary><p>Oil बाहरी उपयोग और मालिश के लिए है, जबकि Capsules खाने के लिए हैं। दोनों की उपयोग विधि अलग है।</p></details><details><summary>Capsules कैसे लेने हैं?</summary><p>उत्पाद के लेबल के अनुसार 1–2 Capsules दिन में दो बार।</p></details><details><summary>Oil कैसे लगाना है?</summary><p>प्रभावित स्थान पर थोड़ी मात्रा लगाकर धीरे-धीरे मालिश करें। लेबल के अनुसार दिन में 2–3 बार या आयुर्वेदिक चिकित्सक की सलाह के अनुसार उपयोग करें।</p></details><details><summary>क्या मैं ऑर्डर से पहले WhatsApp पर बात कर सकता हूँ?</summary><p>बिल्कुल। WhatsApp: +91 91710 14143.</p></details><details><summary>उत्पाद की कीमत क्या है?</summary><p>वर्तमान ऑफ़र और ऑर्डर की कीमत के लिए WhatsApp पर संदेश करें। कीमत ऑफ़र के अनुसार बदल सकती है।</p></details></div></div></section>
 </main>
 <footer><div class="container"><div class="foot"><div><h3>Ortho Gold</h3><p>Aaroogyam Ayurveda की आयुर्वेदिक joint-care range. Oil + Capsules के साथ स्पष्ट उत्पाद जानकारी और आसान WhatsApp सहायता।</p><a target="_blank" rel="noopener" href="https://wa.me/919171014143?text=Namaste%2C%20mujhe%20Ortho%20Gold%20ke%20baare%20mein%20jankari%20chahiye." class="btn gold">💬 WhatsApp Us</a></div><div><h3>Quick Links</h3><p><a href="#products">Products</a></p><p><a href="#benefits">Benefits</a></p><p><a href="#ingredients">Ingredients</a></p><p><a href="#faq">FAQ</a></p></div><div><h3>संपर्क</h3><p>WhatsApp: +91 91710 14143</p><p><a target="_blank" rel="noopener" href="https://wa.me/919171014143">WhatsApp पर चैट करें →</a></p><p>ईमेल: <a href="mailto:aaroogyamayurveda@gmail.com">aaroogyamayurveda@gmail.com</a></p></div></div><div class="copy">© 2026 Ortho Gold. Product information is presented based on the product label provided by the brand. This website does not replace professional medical advice.</div></div></footer>
-<a class="wa" target="_blank" rel="noopener" href="https://wa.me/919171014143?text=Namaste%2C%20mujhe%20Ortho%20Gold%20ke%20baare%20mein%20jankari%20chahiye." aria-label="Chat on WhatsApp">💬</a>
+<a class="wa" target="_blank" rel="noopener" href="https://wa.me/919171014143?text=Namaste%2C%20mujhe%20Ortho%20Gold%20ke%20baare%20mein%20jankari%20chahiye." aria-label="Chat on WhatsApp" data-track="contact">💬</a>
 <div class="mobile"><a href="#products" class="btn gold">उत्पाद देखें</a><a target="_blank" rel="noopener" href="https://wa.me/919171014143?text=Namaste%2C%20mujhe%20Ortho%20Gold%20order%20karna%20hai." class="btn green">WhatsApp Order</a></div>
+
+
+<dialog class="checkout-dialog" id="checkoutDialog" aria-labelledby="checkoutTitle">
+ <div class="checkout-panel">
+  <div class="inquiry-head"><h2 id="checkoutTitle">Ortho Gold – COD Order</h2><button type="button" class="inquiry-close" id="closeCheckout" aria-label="Close checkout">×</button></div>
+  <p class="inquiry-intro">Apna delivery address bharein. Order confirm hone ke baad hamari team zarurat par aapse sampark karegi.</p>
+  <div class="checkout-total"><span>Ortho Gold Complete Pack</span><strong>₹1,999</strong></div><p class="checkout-note">इस पैक में 2 Oil bottles + 1 Capsules bottle शामिल हैं।</p>
+  <form class="checkout-form" id="checkoutForm" method="post" target="inquiryResponseFrame">
+   <input name="formType" type="hidden" value="order"><input name="paymentMethod" type="hidden" value="COD"><input name="amount" type="hidden" value="1999"><input name="product" type="hidden" value="Ortho Gold Complete Pack"><input name="quantity" type="hidden" value="1">
+   <div class="inquiry-field"><label for="orderName">पूरा नाम *</label><input id="orderName" name="name" autocomplete="name" maxlength="100" required></div>
+   <div class="inquiry-field"><label for="orderMobile">मोबाइल नंबर *</label><input id="orderMobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" required></div>
+   <div class="inquiry-field"><label for="orderAddress">पूरा डिलीवरी पता *</label><textarea id="orderAddress" name="address" maxlength="500" autocomplete="street-address" required></textarea></div>
+   <div class="checkout-grid"><div class="inquiry-field"><label for="orderCity">शहर *</label><input id="orderCity" name="city" maxlength="80" autocomplete="address-level2" required></div><div class="inquiry-field"><label for="orderState">राज्य *</label><input id="orderState" name="state" maxlength="80" autocomplete="address-level1" required></div></div>
+   <div class="inquiry-field"><label for="orderPincode">पिन कोड *</label><input id="orderPincode" name="pincode" inputmode="numeric" maxlength="6" pattern="[1-9][0-9]{5}" autocomplete="postal-code" required></div>
+   <div class="checkout-grid"><div class="payment-choice">● Cash on Delivery<br><small>अभी उपलब्ध</small></div><div class="payment-choice disabled">○ Online Payment<br><small>Coming Soon – Disabled</small></div></div>
+   <div class="inquiry-trap" aria-hidden="true"><label for="orderWebsite">Leave this field empty</label><input id="orderWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+   <input type="hidden" name="sourceUrl" id="orderSourceUrl"><input type="hidden" name="requestId" id="orderRequestId">
+   <button class="btn gold inquiry-submit" id="submitOrder" type="submit">Place Complete Pack COD – ₹1,999</button>
+   <p class="checkout-status" id="orderStatus" role="status" aria-live="polite"></p>
+   <p class="checkout-note">Online payment abhi active nahi hai. Aapka naam, phone aur address sirf order fulfilment ke liye save hoga; ye details Meta ko send nahi hongi.</p>
+  </form>
+ </div>
+</dialog>
 
 <button type="button" class="btn gold inquiry-fab" id="openInquiry" aria-haspopup="dialog" aria-controls="inquiryDialog">📋 Inquiry Now</button>
 <dialog class="inquiry-dialog" id="inquiryDialog" aria-labelledby="inquiryTitle">
@@ -88,6 +128,45 @@ footer{background:#102f20;color:#dce8df;padding:45px 0 85px}.foot{display:grid;g
 </dialog>
 <iframe title="Inquiry submission response" name="inquiryResponseFrame" id="inquiryResponseFrame" hidden></iframe>
 <script src="inquiry-config.js"></script>
+<script src="marketing-config.js"></script>
+<script src="marketing-tracking.js"></script>
+<script>
+(function () {
+ const dialog=document.getElementById('checkoutDialog'), form=document.getElementById('checkoutForm');
+ const status=document.getElementById('orderStatus'), submit=document.getElementById('submitOrder');
+ const endpoint=(window.ORTHOGOLD_INQUIRY_ENDPOINT||'').trim(); let activeId='',timer=null;
+ document.querySelectorAll('[data-open-checkout]').forEach(function(btn){btn.addEventListener('click',function(){
+  status.textContent='';status.classList.remove('error');
+  if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
+  if(window.OrthoMarketing&&window.OrthoMarketing.track)window.OrthoMarketing.track('InitiateCheckout');
+ });});
+ document.getElementById('closeCheckout').addEventListener('click',function(){if(dialog.close)dialog.close();else dialog.removeAttribute('open');});
+ dialog.addEventListener('click',function(e){if(e.target===dialog){if(dialog.close)dialog.close();else dialog.removeAttribute('open');}});
+ form.addEventListener('submit',function(e){
+  const m=document.getElementById('orderMobile'), p=document.getElementById('orderPincode');
+  m.setCustomValidity(/^[6-9][0-9]{9}$/.test(m.value.replace(/\D/g,''))?'':'Sahi 10 digit mobile number dalein.');
+  p.setCustomValidity(/^[1-9][0-9]{5}$/.test(p.value.trim())?'':'Sahi 6 digit PIN code dalein.');
+  if(!form.reportValidity()){e.preventDefault();return;}
+  if(!endpoint||!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint)){
+   e.preventDefault();status.textContent='Order system abhi configure nahi hua hai. WhatsApp se sampark karein.';status.classList.add('error');return;
+  }
+  m.value=m.value.replace(/\D/g,'');activeId=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+  document.getElementById('orderRequestId').value=activeId;document.getElementById('orderSourceUrl').value=location.href;
+  form.action=endpoint;submit.disabled=true;status.textContent='Aapka COD order submit ho raha hai...';status.classList.remove('error');
+  if(timer)clearTimeout(timer);timer=setTimeout(function(){submit.disabled=false;status.textContent='Response nahi mila. WhatsApp par sampark karein ya thodi der baad dobara check karein.';status.classList.add('error');},25000);
+ });
+ window.addEventListener('message',function(e){
+  const d=e.data;if(!d||d.type!=='orthogold-order-result')return;
+  if(!/^https:\/\/(?:script\.google\.com|[a-z0-9-]*script\.googleusercontent\.com)$/i.test(e.origin))return;
+  if(!activeId||d.requestId!==activeId)return;if(timer)clearTimeout(timer);submit.disabled=false;
+  if(d.ok){status.textContent='Dhanyavaad! Aapka COD order register ho gaya hai. Order ID: '+(d.orderId||'');status.classList.remove('error');
+   if(window.OrthoMarketing&&window.OrthoMarketing.track)window.OrthoMarketing.track('Lead');
+   form.reset();
+  }else{status.textContent=d.message||'Order save nahi ho saka. WhatsApp par sampark karein.';status.classList.add('error');}
+ });
+})();
+</script>
+
 <script>
 (function () {
   const dialog = document.getElementById('inquiryDialog');
@@ -155,6 +234,7 @@ footer{background:#102f20;color:#dce8df;padding:45px 0 85px}.foot{display:grid;g
     if (requestTimer) clearTimeout(requestTimer);
     submit.disabled = false;
     if (data.ok) {
+      if (window.OrthoMarketing && window.OrthoMarketing.track) window.OrthoMarketing.track("Lead");
       status.textContent = 'धन्यवाद! आपकी inquiry सफलतापूर्वक दर्ज हो गई है।';
       status.classList.remove('error');
       form.reset();
