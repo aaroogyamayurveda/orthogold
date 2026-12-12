@@ -52,6 +52,9 @@ footer{background:#102f20;color:#dce8df;padding:45px 0 85px}.foot{display:grid;g
 .mobile{display:none}
 @media(max-width:900px){nav{display:none}.hero-grid,.grid2{grid-template-columns:1fr}.hero-visual{order:-1}.trust{grid-template-columns:1fr 1fr}.cta{padding:34px 25px;flex-direction:column;align-items:flex-start}.foot{grid-template-columns:1fr}.mobile{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-top:1px solid var(--b);padding:9px 11px;gap:8px}.mobile a{flex:1}body{padding-bottom:64px}}
 @media(max-width:560px){.hero{padding-top:45px}.hero h1{font-size:43px}.p-img{height:320px}.brand b{font-size:19px}.brand img{width:50px;height:50px}section{padding:60px 0}.cta h2{font-size:32px}}
+
+.call-fab{position:fixed;right:92px;bottom:20px;z-index:100;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#fff;font-size:25px;box-shadow:0 12px 30px #0004}
+@media(max-width:900px){.call-fab{bottom:86px;right:18px}}
 </style></head>
 <body>
 <div class="top">🌿 आयुर्वेदिक जोड़ों की देखभाल • ऑयल + कैप्सूल • WhatsApp सहायता</div>
@@ -245,4 +248,33 @@ footer{background:#102f20;color:#dce8df;padding:45px 0 85px}.foot{display:grid;g
   });
 })();
 </script>
+
+<script id="waCallPairing">
+(function () {
+  var phone = 'tel:+919171014143';
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(function (wa) {
+    var prev = wa.previousElementSibling;
+    var next = wa.nextElementSibling;
+    if ((prev && prev.matches('a[href^="tel:"]')) || (next && next.matches('a[href^="tel:"]'))) return;
+
+    var call = document.createElement('a');
+    call.href = phone;
+    call.setAttribute('aria-label', 'Call Ortho Gold');
+    call.setAttribute('data-track', 'contact');
+
+    if (wa.classList.contains('wa')) {
+      call.className = 'call-fab';
+      call.textContent = '📞';
+      wa.insertAdjacentElement('beforebegin', call);
+    } else {
+      call.className = wa.className || 'btn green';
+      call.textContent = '📞 Call Now';
+      call.removeAttribute('target');
+      call.removeAttribute('rel');
+      wa.insertAdjacentElement('afterend', call);
+    }
+  });
+})();
+</script>
+
 </body></html>
