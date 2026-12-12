@@ -25,7 +25,11 @@
     active: ready,
     track: function (eventName, params) {
       if (!ready || typeof window.fbq !== 'function') return false;
-      window.fbq('track', eventName, params || {});
+      if (eventName === 'OutboundClick') {
+        window.fbq('trackCustom', eventName, params || {});
+      } else {
+        window.fbq('track', eventName, params || {});
+      }
       return true;
     }
   };
