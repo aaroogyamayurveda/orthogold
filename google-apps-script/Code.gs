@@ -22,7 +22,7 @@ function doPost(e) {
     if (String(params.formType || '') === 'order') return handleOrder_(params, requestId);
 
     const name = String(params.name || '').trim().slice(0, 100);
-    const mobile = String(params.mobile || '').replace(/\\D/g, '');
+    const mobile = String(params.mobile || '').replace(/\D/g, '');
     const sourceUrl = String(params.sourceUrl || '').slice(0, 1000);
     if (!/^[6-9][0-9]{9}$/.test(mobile)) return resultPage_(false, 'कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।', requestId);
 
@@ -41,11 +41,11 @@ function doPost(e) {
 
 function handleOrder_(params, requestId) {
   const name = String(params.name || '').trim().slice(0, 100);
-  const mobile = String(params.mobile || '').replace(/\\D/g, '');
+  const mobile = String(params.mobile || '').replace(/\D/g, '');
   const address = String(params.address || '').trim().slice(0, 500);
   const city = String(params.city || '').trim().slice(0, 80);
   const state = String(params.state || '').trim().slice(0, 80);
-  const pincode = String(params.pincode || '').replace(/\\D/g, '');
+  const pincode = String(params.pincode || '').replace(/\D/g, '');
   const product = 'Ortho Gold Complete Pack';
   const quantity = 1;
   const amount = 1999;
@@ -127,7 +127,7 @@ function ensureOrderHeaders_(sheet) {
 }
 function safeCell_(value) {
   const text = String(value || '');
-  return /^[=+@\\-]/.test(text) ? "'" + text : text;
+  return /^[=+@\-]/.test(text) ? "'" + text : text;
 }
 function resultPage_(ok, message, requestId) {
   const payload = JSON.stringify({type:'orthogold-inquiry-result',ok:Boolean(ok),message:String(message||''),requestId:String(requestId||'')});
