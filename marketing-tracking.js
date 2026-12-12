@@ -26,12 +26,16 @@
     track: function (eventName, params) {
       if (!ready || typeof window.fbq !== 'function') return false;
 
-      // Meta suppressed the standard Contact event for this dataset.
-      // Use a custom interaction event instead; do not send customer or health data.
-      if (eventName === 'Contact') {
-        window.fbq('trackCustom', 'ContactClick', params || {});
-      } else if (eventName === 'OutboundClick') {
-        window.fbq('trackCustom', 'OutboundClick', params || {});
+      // Use custom names for events that Meta suppressed as restricted.
+      // Keep PageView and ViewContent unchanged; never send customer or health details.
+      var customEvents = {
+        Contact: 'ContactClick',
+        OutboundClick: 'OutboundClick',
+        InitiateCheckout: 'OGCheckoutStart',
+        Lead: 'OGLead'
+      };
+      if (customEvents[eventName]) {
+        window.fbq('trackCustom', customEvents[eventName], params || {});
       } else {
         window.fbq('track', eventName, params || {});
       }
