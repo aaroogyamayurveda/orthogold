@@ -162,7 +162,7 @@ footer{background:#102f20;color:#dce8df;padding:45px 0 85px}.foot{display:grid;g
   if(!/^https:\/\/(?:script\.google\.com|[a-z0-9-]*script\.googleusercontent\.com)$/i.test(e.origin))return;
   if(!activeId||d.requestId!==activeId)return;if(timer)clearTimeout(timer);submit.disabled=false;
   if(d.ok){status.textContent='Dhanyavaad! Aapka COD order register ho gaya hai. Order ID: '+(d.orderId||'');status.classList.remove('error');
-   if(window.OrthoMarketing&&window.OrthoMarketing.track)window.OrthoMarketing.track('Lead');
+   if(window.OrthoMarketing&&window.OrthoMarketing.track)window.OrthoMarketing.track('Purchase');
    form.reset();
   }else{status.textContent=d.message||'Order save nahi ho saka. WhatsApp par sampark karein.';status.classList.add('error');}
  });
