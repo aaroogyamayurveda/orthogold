@@ -188,6 +188,17 @@ footer{background:#102f20;color:#dce8df;padding:45px 0 85px}.foot{display:grid;g
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
   });
+
+  // Automatically show the same inquiry form when the website finishes loading.
+  window.addEventListener('load', function () {
+    window.setTimeout(function () {
+      if (dialog.open) return;
+      status.textContent = '';
+      status.classList.remove('error');
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    }, 500);
+  });
   document.getElementById('closeInquiry').addEventListener('click', function () {
     if (typeof dialog.close === 'function') dialog.close();
     else dialog.removeAttribute('open');
