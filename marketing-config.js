@@ -1,5 +1,4 @@
 /*
  * Meta Pixel configuration.
- * Add the Pixel ID from Meta Events Manager before publishing.
  */
-window.ORTHOGOLD_META_PIXEL_ID = "";
+window.ORTHOGOLD_META_PIXEL_ID = "2765423487277272";
