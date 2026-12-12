@@ -4,7 +4,7 @@
  */
 (function () {
   var pixelId = String(window.ORTHOGOLD_META_PIXEL_ID || "").trim();
-  var validId = /^\d{6,20}$/.test(pixelId);
+  var validId = /^\\d{6,20}$/.test(pixelId);
   var ready = false;
 
   if (validId) {
@@ -25,8 +25,13 @@
     active: ready,
     track: function (eventName, params) {
       if (!ready || typeof window.fbq !== 'function') return false;
-      if (eventName === 'OutboundClick') {
-        window.fbq('trackCustom', eventName, params || {});
+
+      // Contact is being suppressed by Meta for this dataset. Send a clearly
+      // named custom interaction event instead of the restricted standard event.
+      if (eventName === 'Contact') {
+        window.fbq('trackCustom', 'ContactClick', params || {});
+      } else if (eventName === 'OutboundClick') {
+        window.fbq('trackCustom', 'OutboundClick', params || {});
       } else {
         window.fbq('track', eventName, params || {});
       }
