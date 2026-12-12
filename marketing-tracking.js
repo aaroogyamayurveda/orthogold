@@ -38,11 +38,11 @@
     });
     document.querySelectorAll('[data-track="marketplace"]').forEach(function (el) {
       el.addEventListener('click', function () {
-        window.OrthoMarketing.track('ViewContent', {content_name: 'Ortho Gold Marketplace Visit'});
+        window.OrthoMarketing.track('OutboundClick');
       });
     });
     if (document.getElementById('products')) {
-      window.OrthoMarketing.track('ViewContent', {content_name: 'Ortho Gold Products'});
+      window.OrthoMarketing.track('ViewContent');
     }
   });
 })();
