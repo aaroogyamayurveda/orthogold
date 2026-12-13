@@ -30,6 +30,7 @@
       // Keep PageView and ViewContent unchanged; never send customer or health details.
       var customEvents = {
         Contact: 'ContactClick',
+        WhatsAppClick: 'OGWhatsAppClick',
         OutboundClick: 'OutboundClick',
         InitiateCheckout: 'OGCheckoutStart',
         Lead: 'OGLead',
@@ -48,6 +49,11 @@
     document.querySelectorAll('[data-track="contact"]').forEach(function (el) {
       el.addEventListener('click', function () {
         window.OrthoMarketing.track('Contact');
+      });
+    });
+    document.querySelectorAll('[data-track="whatsapp"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        window.OrthoMarketing.track('WhatsAppClick');
       });
     });
     document.querySelectorAll('[data-track="marketplace"]').forEach(function (el) {
